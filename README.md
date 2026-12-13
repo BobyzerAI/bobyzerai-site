@@ -10,4 +10,4 @@ Site institucional e política de privacidade do BobyzerAI, um projeto pessoal i
 
 ## Contato
 
-Suporte e questões sobre privacidade: SUPORTE_EMAIL
+Suporte e questões sobre privacidade: SEU_EMAIL
