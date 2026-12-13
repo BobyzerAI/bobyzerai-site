@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade — BobyzerAI</title>
+  <meta name="description" content="Política de privacidade do BobyzerAI, projeto pessoal independente de assistente de uso privado.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container barra">
+      <a href="index.html" class="marca">Bobyzer<span>AI</span></a>
+      <nav>
+        <a href="index.html">Início</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container documento" style="padding-top:2.5rem; padding-bottom:3rem;">
+    <h1>Política de Privacidade</h1>
+    <p class="data">Última atualização: 13 de dezembro de 2026</p>
+
+    <div class="nota">
+      O BobyzerAI é um projeto pessoal independente de assistente de uso privado. Não há cadastro público,
+      cobrança nem oferta comercial. Esta política descreve o tratamento de dados feito pelo projeto,
+      inclusive os dados obtidos por meio das APIs do Google.
+    </div>
+
+    <h2>1. Operador e contato</h2>
+    <p>
+      O BobyzerAI é mantido de forma independente, por uma única pessoa, sem vínculo com o Google ou
+      com a OpenAI. Para questões sobre esta política, dados pessoais ou solicitações de exclusão, use o
+      contato de suporte: <a href="mailto:SUPORTE_EMAIL">SUPORTE_EMAIL</a>.
+    </p>
+
+    <h2>2. Dados tratados</h2>
+    <p>Conforme as funcionalidades existentes, o BobyzerAI pode tratar:</p>
+    <ul>
+      <li><span class="rotulo">Mensagens e comandos</span> enviados ao assistente pelo Telegram, restritos a um único usuário e chat autorizados.</li>
+      <li><span class="rotulo">Dados de agenda</span> do Google Calendar (títulos, horários e disponibilidade). Esta integração está em fase de ativação e só trata dados após a conexão da conta.</li>
+      <li><span class="rotulo">Dados de rotina</span>: lembretes, tarefas agendadas e registros de finanças e saúde inseridos pelo operador.</li>
+      <li><span class="rotulo">Memória pessoal</span> de preferências e informações que o operador solicita ao assistente guardar.</li>
+      <li><span class="rotulo">Registros técnicos</span> de execução, sem conteúdo das mensagens.</li>
+    </ul>
+    <p>O BobyzerAI não solicita documentos de identidade, senhas de terceiros nem dados de pagamento.</p>
+
+    <h2>3. Acesso ao Google Calendar</h2>
+    <p>
+      A integração com o Google Calendar usa OAuth 2.0 e solicita somente o escopo
+      <code>https://www.googleapis.com/auth/calendar.events</code>. Esse escopo permite ler, criar, editar
+      e excluir eventos. O código atual usa apenas leitura, criação e exclusão de eventos. O BobyzerAI não
+      solicita acesso a Gmail, Drive, contatos ou outros dados da conta Google.
+    </p>
+    <p>
+      Rotinas previamente autorizadas pelo operador podem criar compromissos automaticamente, sem nova
+      confirmação a cada execução. Eventos de estudo são criados dessa forma quando a rotina estiver ativa.
+    </p>
+    <p>
+      O uso de informações recebidas das APIs do Google segue a
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
+      incluindo os requisitos de uso limitado (Limited Use). Os dados obtidos do Google Calendar são usados
+      somente para consultar disponibilidade, montar o resumo diário e registrar eventos solicitados pelo operador
+      ou previstos em rotina autorizada.
+    </p>
+    <p>
+      Os dados obtidos das APIs do Google não são usados para publicidade nem comercializados. Este projeto
+      não os utiliza para treinar modelos de IA generalizados. Quanto a terceiros, veja o item 6 sobre a
+      OpenAI.
+    </p>
+
+    <h2>4. Finalidade do tratamento</h2>
+    <ul>
+      <li>Responder às solicitações do operador e executar lembretes e rotinas.</li>
+      <li>Consultar disponibilidade e criar eventos no Google Calendar, somente a pedido do operador.</li>
+      <li>Manter os registros de finanças, saúde e memória pessoal para uso do próprio operador.</li>
+      <li>Garantir a operação e a recuperação do sistema.</li>
+    </ul>
+
+    <h2>5. Armazenamento local</h2>
+    <p>
+      Os dados são armazenados em bancos SQLite e arquivos locais em um servidor controlado pelo operador,
+      não em serviços de nuvem gerenciados pelo projeto. Credenciais e tokens de acesso ficam em arquivos
+      locais com permissão restrita, fora do repositório de código.
+    </p>
+
+    <h2>6. Processamento por serviços externos</h2>
+    <p>
+      Para funcionar, o BobyzerAI envia dados a serviços de terceiros. Cada envio se limita ao necessário
+      para a função solicitada:
+    </p>
+    <ul>
+      <li><span class="rotulo">Telegram</span>: canal de mensagens entre o operador e o assistente.</li>
+      <li><span class="rotulo">OpenAI</span>: processamento de linguagem natural, quando o recurso está habilitado. Recebe: (a) o texto das mensagens do operador, para interpretar o pedido, junto com preferências salvas consideradas relevantes para aquele pedido; e (b) o resumo diário, incluindo títulos e horários dos eventos do Google Calendar, para redigir o texto final. Cada requisição é enviada isoladamente, sem histórico de conversa. O processamento segue as condições e a política de privacidade da OpenAI, que este projeto não controla.</li>
+      <li><span class="rotulo">Google Calendar</span>: consulta e criação de eventos, somente após a conexão da conta.</li>
+    </ul>
+    <p>
+      Hoje o resumo diário envia títulos e horários dos eventos do Calendar à OpenAI para redação. Essa
+      transferência ainda não foi removida e não há consentimento separado para ela. Está registrada como
+      pendência obrigatória da ativação da integração Google Calendar: substituir a redação pela OpenAI por
+      formatação determinística local, antes de a integração ser considerada ativa. Enquanto essa mudança
+      não estiver implementada, o operador pode evitar o envio desabilitando a chave de API da OpenAI.
+    </p>
+    <p>
+      Antes de enviar mensagens ao processamento externo, o BobyzerAI aplica um filtro que bloqueia
+      padrões conhecidos de credenciais e de dados sensíveis, como CPF e extratos financeiros. O filtro
+      cobre apenas os padrões definidos e não garante a detecção de todo dado pessoal. Ele não é aplicado
+      aos títulos de eventos do Calendar no resumo diário. O operador deve evitar colocar informações
+      sensíveis em títulos de eventos e em mensagens ao assistente.
+    </p>
+
+    <h2>7. Compartilhamento</h2>
+    <p>
+      O BobyzerAI não vende nem aluga dados pessoais. Os dados são enviados apenas aos serviços listados no
+      item 6, na medida necessária para cada função, e não são compartilhados para marketing ou publicidade.
+    </p>
+
+    <h2>8. Retenção e exclusão</h2>
+    <p>Regras de retenção efetivamente implementadas:</p>
+    <ul>
+      <li><span class="rotulo">Registros de execução (logs)</span>: arquivos rotacionados são removidos após 30 dias.</li>
+    </ul>
+    <p>Regras planejadas, ainda não aplicadas em produção:</p>
+    <ul>
+      <li><span class="rotulo">Backups locais</span>: em implantação. A política prevê manter 7 cópias diárias, 4 semanais e 12 mensais, com criptografia. Não há garantia de que esta rotina esteja ativa.</li>
+    </ul>
+    <p>
+      Os demais dados (mensagens, agenda, finanças, saúde e memória) permanecem enquanto forem úteis ao
+      operador. O operador pode apagar registros específicos diretamente no servidor. Eventos criados no
+      Google Calendar devem ser excluídos pela própria interface do Google Calendar. Pedidos de exclusão
+      podem ser enviados ao contato do item 1.
+    </p>
+
+    <h2>9. Revogação de acesso ao Google</h2>
+    <p>
+      O acesso do BobyzerAI à conta Google pode ser revogado a qualquer momento em
+      <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.
+      Após a revogação, a integração deixa de funcionar até que um novo acesso seja autorizado.
+    </p>
+
+    <h2>10. Segurança</h2>
+    <p>
+      O BobyzerAI adota medidas básicas de proteção, como acesso restrito a um único usuário autorizado,
+      interface local acessível somente pela própria máquina, segredos fora do código e permissões
+      restritas de arquivo. Nenhum sistema é totalmente seguro, e este projeto não oferece garantias
+      formais de segurança.
+    </p>
+
+    <h2>11. Seus direitos</h2>
+    <p>
+      Se você tiver dados tratados pelo BobyzerAI e quiser consultá-los, corrigi-los ou excluí-los,
+      entre em contato pelo endereço indicado no item 1. A solicitação será atendida dentro do possível
+      para um projeto pessoal.
+    </p>
+
+    <h2>12. Alterações</h2>
+    <p>Esta política pode ser atualizada. A data no topo indica a última revisão.</p>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>BobyzerAI · Projeto pessoal independente · Sem fins comerciais</p>
+      <p>Contato: <a href="mailto:SUPORTE_EMAIL">SUPORTE_EMAIL</a></p>
+    </div>
+  </footer>
+</body>
+</html>
