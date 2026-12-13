@@ -91,7 +91,7 @@
     </p>
     <ul>
       <li><span class="rotulo">Telegram</span>: canal de mensagens entre o operador e o assistente.</li>
-      <li><span class="rotulo">OpenAI</span>: processamento de linguagem natural, quando o recurso está habilitado. Recebe: (a) o texto das mensagens do operador, para interpretar o pedido, junto com preferências salvas consideradas relevantes para aquele pedido; e (b) o resumo diário, incluindo títulos e horários dos eventos do Google Calendar, para redigir o texto final. Cada requisição é enviada isoladamente, sem histórico de conversa. O processamento segue as condições e a política de privacidade da OpenAI, que este projeto não controla.</li>
+      <li><span class="rotulo">OpenAI</span>: OpenAI: processamento de linguagem natural, quando o recurso está habilitado. Recebe o texto das mensagens do operador e preferências salvas consideradas relevantes para interpretar suas solicitações. O resumo diário dos compromissos obtidos do Google Calendar é gerado localmente, de forma determinística, sem encaminhar os títulos, horários ou demais dados retornados pelo Google Calendar à OpenAI nesse fluxo. O processamento externo segue as condições e a política de privacidade da OpenAI.</li>
       <li><span class="rotulo">Google Calendar</span>: consulta e criação de eventos, somente após a conexão da conta.</li>
     </ul>
     <p>
